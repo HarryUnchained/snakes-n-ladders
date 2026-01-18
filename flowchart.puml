@@ -1,0 +1,51 @@
+@startuml
+!theme plain
+start
+
+:Initialize Game;
+:Define Snakes, Ladders, Mines;
+:Set Player Positions = 1;
+
+repeat
+  partition "Turn Loop" {
+    :Get Current Player;
+
+    if (Is "SkipTurn" Flag True?) then (yes)
+      :Print "Turn Skipped";
+      :Set SkipTurn = False;
+    else (no)
+      if (Is AI?) then (yes)
+        :Wait 1.5s;
+      else (no)
+        :Wait for User Input;
+      endif
+
+      :Roll Dice (1-6);
+      :Move Player;
+
+      if (Landed on Snake?) then (yes)
+        :Move to Tail;
+        :Print "Snake Bite";
+      elseif (Landed on Ladder?) then (yes)
+        :Move to Top;
+        :Print "Climbed Ladder";
+      elseif (Landed on Mine?) then (yes)
+        :Set SkipTurn = True;
+        :Print "Hit Mine!";
+      else (Normal Square)
+        :Stay at Position;
+      endif
+
+      :Draw Board;
+    endif
+  }
+
+  if (Position >= 100?) then (yes)
+    :Declare Winner;
+    stop
+  else (no)
+    :Switch to Next Player;
+  endif
+
+Repeat while (Game Active)
+@enduml
